@@ -26,7 +26,14 @@ class TestAvailability(unittest.TestCase):
 
     def test_duration_121_invalid(self):
         self.assertFalse(run(dur=121)["available"])
-
+        
+    def test_duration_121_message(self):
+        r = run(dur=121)
+        self.assertFalse(r["available"])
+        self.assertEqual(
+            r["reason"], "Duration must be between 1 and 120 minutes. You entered 121."
+        )
+        
     def test_overlap_unavailable(self):
         self.assertFalse(run(room="A101", start=START + timedelta(minutes=30))["available"])
 

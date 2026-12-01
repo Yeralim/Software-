@@ -8,8 +8,13 @@ def validate_request(start, duration_min, now):
     """Return (is_valid, message). Covers AC1, AC2, AC6."""
     if start <= now:
         return False, "Start time must be in the future."
-    if duration_min <= 0 or duration_min > MAX_DURATION_MIN:
+    if duration_min <= 0:
         return False, "Invalid duration."
+    if duration_min > MAX_DURATION_MIN:
+        return False, (
+            f"Duration must be between 1 and {MAX_DURATION_MIN} minutes. "
+            f"You entered {duration_min}."
+    )
     return True, ""
 
 
